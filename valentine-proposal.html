@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Cheeku 💕</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ff6b9d 0%, #ff1744 50%, #c2185b 100%);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            color: rgba(255, 255, 255, 0.8);
+            animation: float 6s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) translateX(0) rotate(0deg);
+                opacity: 0.7;
+            }
+            25% {
+                transform: translateY(-30px) translateX(20px) rotate(10deg);
+                opacity: 1;
+            }
+            50% {
+                transform: translateY(-60px) translateX(-15px) rotate(-10deg);
+                opacity: 0.8;
+            }
+            75% {
+                transform: translateY(-30px) translateX(10px) rotate(5deg);
+                opacity: 1;
+            }
+        }
+
+        .page {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: absolute;
+            width: 100%;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+
+        .page.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .container {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            width: 100%;
+            max-width: 500px;
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 8vw, 4rem);
+            font-family: 'Brush Script MT', 'Lucida Handwriting', cursive;
+            color: #fff;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.3);
+            margin-bottom: 40px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        h2 {
+            font-size: clamp(1.8rem, 6vw, 2.5rem);
+            font-family: 'Brush Script MT', 'Lucida Handwriting', cursive;
+            color: #fff;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            margin-bottom: 30px;
+            font-weight: bold;
+        }
+
+        .question-text {
+            font-size: clamp(1.3rem, 4vw, 1.8rem);
+            color: #fff;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            margin-bottom: 40px;
+            line-height: 1.6;
+            font-weight: 500;
+        }
+
+        .buttons-container {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        button {
+            padding: 20px 40px;
+            font-size: clamp(1.2rem, 4vw, 1.8rem);
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Georgia', serif;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            position: relative;
+            min-width: 140px;
+        }
+
+        .next-btn {
+            background: linear-gradient(135deg, #ff6b9d 0%, #ff1744 100%);
+            color: white;
+        }
+
+        .next-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(255, 23, 68, 0.5);
+        }
+
+        .next-btn:active {
+            transform: scale(0.95);
+        }
+
+        .yes-btn {
+            background: linear-gradient(135deg, #ff6b9d 0%, #ff1744 100%);
+            color: white;
+            transform: scale(1);
+            transition: transform 0.3s ease;
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% {
+                box-shadow: 0 4px 15px rgba(255, 107, 157, 0.6), 0 0 20px rgba(255, 23, 68, 0.4);
+            }
+            50% {
+                box-shadow: 0 4px 15px rgba(255, 107, 157, 0.9), 0 0 30px rgba(255, 23, 68, 0.7);
+            }
+        }
+
+        .yes-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .yes-btn:active {
+            transform: scale(0.95);
+        }
+
+        .no-btn {
+            background: linear-gradient(135deg, #9c27b0 0%, #7b1fa2 100%);
+            color: white;
+        }
+
+        .no-btn:hover {
+            transform: scale(1.05);
+            background: linear-gradient(135deg, #ab47bc 0%, #8e24aa 100%);
+        }
+
+        .no-btn:active {
+            transform: scale(0.95);
+        }
+
+        .success-message {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            z-index: 1000;
+            font-size: clamp(1.5rem, 5vw, 2.5rem);
+            color: #ff1744;
+            font-weight: bold;
+            animation: dance 0.5s ease-in-out infinite;
+            text-align: center;
+            max-width: 90%;
+        }
+
+        @keyframes dance {
+            0%, 100% {
+                transform: translate(-50%, -50%) rotate(0deg);
+            }
+            25% {
+                transform: translate(-50%, -50%) rotate(-5deg) scale(1.05);
+            }
+            50% {
+                transform: translate(-50%, -50%) rotate(5deg) scale(1.1);
+            }
+            75% {
+                transform: translate(-50%, -50%) rotate(-3deg) scale(1.05);
+            }
+        }
+
+        .confetti-heart {
+            position: fixed;
+            font-size: 20px;
+            color: #ff1744;
+            pointer-events: none;
+            z-index: 999;
+            animation: confetti-fall 3s ease-out forwards;
+        }
+
+        @keyframes confetti-fall {
+            0% {
+                transform: translateY(-100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        .greeting {
+            font-size: clamp(1.5rem, 5vw, 2.2rem);
+            color: #fff;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 2rem;
+                margin-bottom: 30px;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+            }
+
+            button {
+                padding: 15px 30px;
+                font-size: 1.2rem;
+                min-width: 120px;
+            }
+
+            .buttons-container {
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Page 1: Welcome -->
+    <div class="page active" id="page1">
+        <div class="container">
+            <h1>Hey Cheeku! 💕</h1>
+            <div class="greeting">
+                I have something special for you...
+            </div>
+            <div class="buttons-container">
+                <button class="next-btn" onclick="nextPage()">Let's Begin</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 2: Question 1 -->
+    <div class="page" id="page2">
+        <div class="container">
+            <h2>Question 1</h2>
+            <div class="question-text">
+                Riya, do you know that every moment with you feels like a beautiful dream? 💖
+            </div>
+            <div class="buttons-container">
+                <button class="next-btn" onclick="nextPage()">Yes, I feel it too</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 3: Question 2 -->
+    <div class="page" id="page3">
+        <div class="container">
+            <h2>Question 2</h2>
+            <div class="question-text">
+                Cheeku, you make my heart skip a beat every time I see you. Do you feel the same magic between us? ✨
+            </div>
+            <div class="buttons-container">
+                <button class="next-btn" onclick="nextPage()">Absolutely! 💫</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 4: Question 3 -->
+    <div class="page" id="page4">
+        <div class="container">
+            <h2>Question 3</h2>
+            <div class="question-text">
+                My dearest Riya, you've become the most important person in my life. Can you imagine spending forever with me? 🌟
+            </div>
+            <div class="buttons-container">
+                <button class="next-btn" onclick="nextPage()">I can imagine it 💕</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 5: Final Proposal -->
+    <div class="page" id="page5">
+        <div class="container">
+            <h1>Will You Be My Valentine, Cheeku? 💖</h1>
+            <div class="buttons-container">
+                <button class="yes-btn" id="yesBtn">Yes</button>
+                <button class="no-btn" id="noBtn">No</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="success-message" id="successMessage">
+        I Knew You'd Say Yes, Cheeku! 💕
+    </div>
+
+    <script>
+        // Create floating hearts
+        const hearts = ['❤️', '💖', '💕'];
+        const heartContainer = document.body;
+
+        function createFloatingHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.top = Math.random() * 100 + '%';
+            heart.style.animationDelay = Math.random() * 6 + 's';
+            heart.style.fontSize = (15 + Math.random() * 15) + 'px';
+            heartContainer.appendChild(heart);
+        }
+
+        // Create initial floating hearts
+        for (let i = 0; i < 15; i++) {
+            createFloatingHeart();
+        }
+
+        // Page navigation
+        let currentPage = 1;
+        const totalPages = 5;
+
+        function nextPage() {
+            if (currentPage < totalPages) {
+                const currentPageEl = document.getElementById(`page${currentPage}`);
+                currentPageEl.classList.remove('active');
+                
+                currentPage++;
+                const nextPageEl = document.getElementById(`page${currentPage}`);
+                nextPageEl.classList.add('active');
+            }
+        }
+
+        // Proposal page functionality
+        let scale = 1;
+
+        // Yes button functionality
+        const yesBtn = document.getElementById('yesBtn');
+        const successMessage = document.getElementById('successMessage');
+
+        yesBtn.addEventListener('click', function() {
+            // Create confetti hearts
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti-heart';
+                    confetti.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.animationDelay = Math.random() * 0.5 + 's';
+                    confetti.style.fontSize = (15 + Math.random() * 20) + 'px';
+                    document.body.appendChild(confetti);
+
+                    setTimeout(() => {
+                        confetti.remove();
+                    }, 3000);
+                }, i * 50);
+            }
+
+            // Show success message
+            successMessage.style.display = 'block';
+
+            // Hide buttons
+            yesBtn.style.display = 'none';
+            document.getElementById('noBtn').style.display = 'none';
+        });
+
+        // No button functionality
+        const noBtn = document.getElementById('noBtn');
+
+        noBtn.addEventListener('click', function() {
+            scale *= 1.2;
+            yesBtn.style.transform = `scale(${scale})`;
+            
+            // Add some bounce effect
+            yesBtn.style.transition = 'transform 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55)';
+            
+            // Move No button randomly
+            const maxX = window.innerWidth - noBtn.offsetWidth;
+            const maxY = window.innerHeight - noBtn.offsetHeight;
+            const randomX = Math.random() * maxX;
+            const randomY = Math.random() * maxY;
+            
+            noBtn.style.position = 'absolute';
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+        });
+    </script>
+</body>
+</html>
